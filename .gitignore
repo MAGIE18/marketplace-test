@@ -130,3 +130,13 @@ dist
 .yarn/install-state.gz
 .pnp.*
 
+
+# Turbo / Medusa scaffold additions
+.turbo
+**/.medusa
+**/.next/
+**/build
+**/dist
+.vercel
+.DS_Store
+**/.DS_Store
