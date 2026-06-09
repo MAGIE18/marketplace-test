@@ -224,7 +224,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@aws-sdk/client-s3@npm:^3.556.0":
+"@aws-sdk/client-s3@npm:3.1064.0, @aws-sdk/client-s3@npm:^3.556.0":
   version: 3.1064.0
   resolution: "@aws-sdk/client-s3@npm:3.1064.0"
   dependencies:
@@ -6013,6 +6013,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@thob/backend@workspace:apps/backend"
   dependencies:
+    "@aws-sdk/client-s3": "npm:3.1064.0"
     "@medusajs/admin-sdk": "npm:2.15.5"
     "@medusajs/admin-shared": "npm:2.15.5"
     "@medusajs/caching": "npm:2.15.5"
