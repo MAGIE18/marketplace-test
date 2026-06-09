@@ -2,6 +2,9 @@ kind: pipeline
 type: digitalocean
 name: default
 
+token:
+  from_secret: DO_TOKEN
+
 server:
   image: ubuntu-24-04-x64
   size: s-1vcpu-1gb
