@@ -59,7 +59,8 @@ export const publishListingWorkflow = createWorkflow(
     const metadata = updateListingMetadataStep(
       transform({ input, versionInfo }, ({ input, versionInfo }) => ({
         product_id: input.product_id,
-        listing_key: listingRoot(input.seller_id, input.product_id),
+        // LLD §Data model: s3Key is the listing prefix without trailing slash or version
+        s3_key: listingRoot(input.seller_id, input.product_id).replace(/\/$/, ""),
         version: versionInfo.version,
       }))
     )
