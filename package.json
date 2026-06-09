@@ -14,12 +14,6 @@
     "backend:dev": "turbo dev --filter=@thob/backend",
     "storefront:dev": "turbo dev --filter=@thob/storefront"
   },
-  "pnpm": {
-    "overrides": {
-      "@types/react": "19.0.5",
-      "@types/react-dom": "19.0.5"
-    }
-  },
   "devDependencies": {
     "prettier": "^3.2.5",
     "turbo": "^2.0.14"

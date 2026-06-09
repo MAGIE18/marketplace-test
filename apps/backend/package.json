@@ -1,6 +1,9 @@
 {
   "name": "@thob/backend",
   "version": "0.0.1",
+  "installConfig": {
+    "hoistingLimits": "workspaces"
+  },
   "description": "A starter for Medusa projects.",
   "author": "Medusa (https://medusajs.com)",
   "license": "MIT",

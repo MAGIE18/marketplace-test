@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+/* thob design system tokens — mirrored from thob-site app.css (docs/storefront-design.md) */
+@theme {
+  --font-sans: "Nunito", "Inter", ui-sans-serif, system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+  --color-primary-50: #fef9f5;
+  --color-primary-100: #fce8d9;
+  --color-primary-200: #f9caa9;
+  --color-primary-300: #f5aa75;
+  --color-primary-400: #f28d45;
+  --color-primary-500: #ee6d11;
+  --color-primary-600: #ba550d;
+  --color-primary-700: #853d09;
+  --color-primary-800: #512506;
+  --color-primary-900: #1d0d02;
+  --color-primary-950: #050200;
+
+  --color-neutral-50: #fcfcfd;
+  --color-neutral-100: #f2f2f3;
+  --color-neutral-200: #dfdfe2;
+  --color-neutral-300: #cacace;
+  --color-neutral-400: #b5b5ba;
+  --color-neutral-500: #a0a0a7;
+  --color-neutral-600: #8c8c94;
+  --color-neutral-700: #65656c;
+  --color-neutral-800: #3d3d42;
+  --color-neutral-900: #161618;
+  --color-neutral-950: #020203;
+}
+
+/* Dark-only, like thob.studio */
+html,
+body {
+  @apply bg-neutral-950 text-neutral-300 antialiased;
+  color-scheme: dark;
+}
+
+/* Marketplace heading scale (denser than the landing-page scale) */
+h1,
+h2,
+h3,
+h4 {
+  @apply text-neutral-100 font-bold tracking-tight;
+}
+
+@media (pointer: fine) {
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-neutral-950/50;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-neutral-800 rounded-md;
+  }
+}
+
+@utility hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

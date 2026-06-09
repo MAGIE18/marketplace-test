@@ -38,7 +38,7 @@ Turborepo (the layout `create-medusa-app` ships):
 ├── turbo.json
 └── apps/
     ├── backend/         # Medusa server (@thob/backend)
-    └── storefront/      # React Router v7 storefront — later (MKT-206)
+    └── storefront/      # React Router v7 + Tailwind storefront (@thob/storefront)
 ```
 
 ## Local dev quickstart
