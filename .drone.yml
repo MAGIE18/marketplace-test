@@ -30,7 +30,11 @@ steps:
           echo "empty build — no package.json yet"
         fi
 
+# PRs build every update; pushes build only main (post-merge).
+# Avoids duplicate push+pull_request builds for branches with an open PR.
 trigger:
   event:
     - push
     - pull_request
+  branch:
+    - main
