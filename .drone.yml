@@ -1,0 +1,33 @@
+kind: pipeline
+type: digitalocean
+name: default
+
+server:
+  image: ubuntu-24-04-x64
+  size: s-1vcpu-1gb
+  region: blr1
+
+steps:
+  - name: yarn-only-guard
+    commands:
+      - test ! -f package-lock.json || (echo "package-lock.json found — yarn only" && exit 1)
+      - test ! -f pnpm-lock.yaml || (echo "pnpm-lock.yaml found — yarn only" && exit 1)
+      - echo "yarn-only guard passed"
+
+  - name: build
+    commands:
+      # No package.json yet (lands in MKT-002). Install + build steps activate then.
+      - |
+        if [ -f package.json ]; then
+          curl -fsSL https://deb.nodesource.com/setup_22.x | bash - && apt-get install -y nodejs
+          corepack enable
+          yarn install --immutable
+          yarn build
+        else
+          echo "empty build — no package.json yet"
+        fi
+
+trigger:
+  event:
+    - push
+    - pull_request
